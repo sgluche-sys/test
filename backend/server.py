@@ -169,9 +169,15 @@ async def get_user_by_session_token(session_token: str) -> Optional[Dict[str, An
 
 async def require_user(
     request: Request,
-    session_token_cookie: Optional[str] = Cookie(default=None, alias=SESSION_COOKIE_NAME),
+    session_token_cookie: Optional[str] = None,
 ) -> Dict[str, Any]:
     token = session_token_cookie
+    
+    # Try to get token from cookie if not provided
+    if not token:
+        token = request.cookies.get(SESSION_COOKIE_NAME)
+    
+    # Try Authorization header if still no token
     if not token:
         auth = request.headers.get("Authorization")
         if auth and auth.lower().startswith("bearer "):
