@@ -270,7 +270,7 @@ async def pg_fetch(connection_string: str, sql: str) -> Tuple[List[str], List[Li
         for r in records:
             rows.append([r.get(c) for c in columns])
 
-        truncated = len(rows) >= MAX_ROWS and not _LIMIT_RE.search(validated)
+        truncated = len(rows) >= MAX_ROWS and not _LIMIT_RE.search(sql)
         return columns, rows, truncated
     finally:
         if conn:
