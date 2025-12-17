@@ -259,8 +259,8 @@ async def pg_fetch(connection_string: str, sql: str) -> Tuple[List[str], List[Li
     conn: Optional[asyncpg.Connection] = None
     try:
         conn = await asyncpg.connect(dsn=connection_string)
-        validated = validate_readonly_sql(sql)
-        limited = ensure_limit(validated, MAX_ROWS)
+        # SQL should already be validated by caller, just ensure limit
+        limited = ensure_limit(sql, MAX_ROWS)
 
         async with conn.transaction(readonly=True):
             records = await conn.fetch(limited)
