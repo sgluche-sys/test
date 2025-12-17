@@ -548,13 +548,17 @@ async def auth_session(req: AuthSessionRequest, response: Response):
 async def auth_me(request: Request, session_token: Optional[str] = Cookie(default=None, alias=SESSION_COOKIE_NAME)):
     user = await require_user(request, session_token)
     access = await can_run_queries(user)
+    trial_expires_at = user.get("trial_expires_at")
+    if isinstance(trial_expires_at, datetime):
+        trial_expires_at = trial_expires_at.isoformat()
+    
     return {
         "user": {
             "user_id": user["user_id"],
             "email": user["email"],
             "name": user.get("name"),
             "picture": user.get("picture"),
-            "trial_expires_at": user.get("trial_expires_at"),
+            "trial_expires_at": trial_expires_at,
         },
         "access": access,
     }
