@@ -528,13 +528,17 @@ async def auth_session(req: AuthSessionRequest, response: Response):
 
     access = await can_run_queries(user_doc)
 
+    trial_expires_at = user_doc.get("trial_expires_at")
+    if isinstance(trial_expires_at, datetime):
+        trial_expires_at = trial_expires_at.isoformat()
+    
     return {
         "user": {
             "user_id": user_doc["user_id"],
             "email": user_doc["email"],
             "name": user_doc.get("name"),
             "picture": user_doc.get("picture"),
-            "trial_expires_at": user_doc.get("trial_expires_at"),
+            "trial_expires_at": trial_expires_at,
         },
         "access": access,
     }
