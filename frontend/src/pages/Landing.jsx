@@ -134,7 +134,7 @@ export default function Landing() {
             <div className="hero-card-body" data-testid="hero-card-body">
               <div className="code-block" data-testid="hero-code-block">
                 <div className="code-line" data-testid="hero-code-line-1">
-                  SELECT date_trunc('month', paid_at) AS month,
+                  SELECT date_trunc(&apos;month&apos;, paid_at) AS month,
                 </div>
                 <div className="code-line" data-testid="hero-code-line-2">
                   SUM(amount) AS revenue
@@ -143,7 +143,7 @@ export default function Landing() {
                   FROM invoices
                 </div>
                 <div className="code-line" data-testid="hero-code-line-4">
-                  WHERE paid_at &gt;= '2025-01-01'
+                  WHERE paid_at &gt;= &apos;2025-01-01&apos;
                 </div>
                 <div className="code-line" data-testid="hero-code-line-5">
                   GROUP BY 1 ORDER BY 1 LIMIT 100

@@ -17,13 +17,13 @@ export default function AuthCallback() {
   const processed = useRef(false);
   const [error, setError] = useState("");
 
+  const sessionId = extractSessionId(window.location.hash);
+
   useEffect(() => {
     if (processed.current) return;
     processed.current = true;
 
-    const sessionId = extractSessionId(window.location.hash);
     if (!sessionId) {
-      setError("Missing session_id in callback URL.");
       return;
     }
 
@@ -39,6 +39,29 @@ export default function AuthCallback() {
 
     run();
   }, [navigate]);
+
+  if (!sessionId) {
+    return (
+      <div className="auth" data-testid="auth-callback-error-page">
+        <div className="auth-shell" data-testid="auth-callback-shell">
+          <div className="auth-brand" data-testid="auth-callback-brand">
+            SQL Simplify
+          </div>
+          <div className="auth-error" data-testid="auth-callback-error">
+            Missing session_id in callback URL.
+          </div>
+          <Button
+            data-testid="auth-callback-back-button"
+            className="btn-secondary"
+            variant="secondary"
+            onClick={() => navigate("/login")}
+          >
+            Try again
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if (error) {
     return (
