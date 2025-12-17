@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { api } from "@/lib/api";
 
 export default function ProtectedRoute({ children }) {
-  const navigate = useNavigate();
   const location = useLocation();
   const [authState, setAuthState] = useState(null); // null=checking, false, true
 
