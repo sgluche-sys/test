@@ -46,8 +46,13 @@ export default function ProtectedRoute({ children }) {
   }
 
   if (!authState.ok) {
-    navigate("/", { replace: true });
-    return null;
+    return (
+      <Navigate
+        to="/"
+        replace
+        state={{ from: location.pathname }}
+      />
+    );
   }
 
   return <>{children}</>;
