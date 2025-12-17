@@ -38,7 +38,7 @@ export default function AuthCallback() {
     }
 
     run();
-  }, [navigate]);
+  }, [navigate, sessionId]);
 
   if (!sessionId) {
     return (
