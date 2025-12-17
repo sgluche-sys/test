@@ -705,9 +705,12 @@ async def run_sql(req: RunSqlRequest, request: Request):
     if not conn_doc:
         raise HTTPException(status_code=404, detail="Connection not found")
 
+    # Validate SQL before attempting connection
+    validated_sql = validate_readonly_sql(req.sql)
+    
     conn_string = decrypt_str(conn_doc["encrypted_connection_string"])
 
-    columns, rows, truncated = await pg_fetch(conn_string, req.sql)
+    columns, rows, truncated = await pg_fetch(conn_string, validated_sql)
 
     await db.query_history.insert_one(
         {
