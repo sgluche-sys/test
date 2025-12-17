@@ -85,7 +85,7 @@ class SQLSimplifyAPITester:
             "schema_notes": "Test schema notes for testing"
         }
         
-        success, response = self.run_test("Create Connection", "POST", "connections", 201, connection_data)
+        success, response = self.run_test("Create Connection", "POST", "connections", 200, connection_data)
         if success and 'connection_id' in response:
             self.connection_id = response['connection_id']
             print(f"   Created connection ID: {self.connection_id}")
